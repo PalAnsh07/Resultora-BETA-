@@ -1,0 +1,37 @@
+/* Resultora BETA — visual layer. Load after style.css. */
+:root{--bg:#f1f5fb;--card:#fff;--text:#17243b;--muted:#52637c;--border:#d7e0ed;--input:#f8faff;--accent:#2563eb}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;background:var(--bg);color:var(--text)}
+body.dark{--bg:#0b1220;--card:#162238;--text:#e8eef9;--muted:#a7b7cf;--border:#35465f;--input:#101b2d;--accent:#4c83ff}
+.app{max-width:1120px;padding:clamp(12px,3vw,32px)}
+header{background:linear-gradient(120deg,#101d38,#173b79 65%,#245cbd);border-radius:22px;padding:24px 62px 24px 22px;box-shadow:0 10px 28px #153b7426}
+header h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}
+header p{opacity:.85}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:clamp(15px,3vw,26px);box-shadow:0 5px 18px #152b4d0b;margin-top:18px}
+h2,h3{letter-spacing:-.025em;line-height:1.25}
+label{color:var(--text);font-size:14px;font-weight:600}
+input,select,textarea{border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);padding:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#4384ff;box-shadow:0 0 0 3px #4384ff30}
+button{border-radius:12px;padding:11px 16px;min-height:42px;background:var(--accent);color:white;font-weight:600;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.primary{background:linear-gradient(120deg,#2563eb,#4f46e5)}
+.secondary{background:#e7eefc;color:#24447f}
+body.dark .secondary{background:#273b59;color:#d9e7ff}
+.actions{gap:10px}
+.muted{color:var(--muted)}
+.record{background:var(--input);border-radius:14px;padding:14px}
+#darkBtn{background:#ffffff25;border:1px solid #ffffff45;top:18px;right:16px}
+.marksheet{box-shadow:0 6px 22px #13244012}
+#tplStage{border-radius:12px}
+@media(max-width:600px){
+.app{padding:10px}
+header{padding:18px 56px 18px 16px;border-radius:16px}
+.panel{padding:14px;border-radius:16px;margin-top:12px}
+.actions button{flex:1 1 auto}
+.subject-row,.subject-head{gap:5px}
+.subject-row input{padding:9px 5px}
+.tplControls{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+@media print{.marksheet{box-shadow:none}}
