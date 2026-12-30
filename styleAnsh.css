@@ -12,8 +12,3 @@
 @media print{.report-paper{box-shadow:none!important;max-width:none!important;margin:0!important}.report-paper,.report-paper *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.report-meta{grid-template-columns:1fr 1fr}.report-paper .report-head{break-after:avoid}}
 
 .custom-tools{margin:16px 0;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px}.custom-tools h3{margin:0}.custom-tools input[type=checkbox]{display:inline;width:auto}.custom-tools textarea{resize:vertical}.report-paper .custom-band{background:var(--accent);color:white;padding:12px}.report-paper .custom-band .report-title{color:white}
-header,
-header h1,
-header p {
-  color: #ffffff !important;
-}

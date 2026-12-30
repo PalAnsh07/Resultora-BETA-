@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validSheet() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['student','exam','school','template','accent','subjects','custom','updatedAt'])
+        && d.keys().hasAll(['student','exam','school','template','accent','subjects','updatedAt'])
+        && d.student is string && d.student.size() > 0 && d.student.size() <= 100
+        && d.exam is string && d.exam.size() > 0 && d.exam.size() <= 100
+        && d.school is string && d.school.size() <= 100
+        && d.template in ['classic','modern','minimal','office','executive','academic','custom']
+        && d.accent is string && d.accent.matches('^#[0-9a-fA-F]{6}$')
+        && (!('custom' in d) || (d.custom is map && d.custom.keys().hasOnly(['title','student','exam','subject','marks','max','sign','align','border','band']) && d.custom.title is string && d.custom.title.size() <= 80 && d.custom.student is string && d.custom.student.size() <= 40 && d.custom.exam is string && d.custom.exam.size() <= 40 && d.custom.subject is string && d.custom.subject.size() <= 40 && d.custom.marks is string && d.custom.marks.size() <= 40 && d.custom.max is string && d.custom.max.size() <= 40 && d.custom.sign is string && d.custom.sign.size() <= 100 && d.custom.align in ['left','center','right'] && d.custom.border in ['solid','double','none'] && d.custom.band is bool))
+        && d.subjects is list && d.subjects.size() > 0 && d.subjects.size() <= 50
+        && d.updatedAt == request.time;
+    }
+    match /users/{uid}/marksheets/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validSheet();
+    }
+  }
+}
