@@ -32,4 +32,19 @@
  // Preview can be opened from records; returnTo is handled by the existing app.
  const sync=()=>{side.hidden=dashboard.hidden;document.body.classList.toggle('signed-in',!dashboard.hidden);if(dashboard.hidden){hideExtras();close();}else active(side.querySelector('[data-go="editor"]'));};
  new MutationObserver(sync).observe(dashboard,{attributes:true,attributeFilter:['hidden']});sync();
+ // The dashboard heading and quick actions belong only to the editor view.
+ // Other views live inside #dashboard but must not show its heading above them.
+ const dashboardIntro=[...dashboard.children].filter(el=>el.matches('h1,#user,nav'));
+ const extras=[scanView,designView,galleryView];
+ function syncIntro(){
+   const showIntro=!editor.hidden && !extras.some(p=>!p.hidden) && $('recordsPanel').hidden && $('previewPanel').hidden && (!$('classAnalytics')||$('classAnalytics').hidden);
+   dashboardIntro.forEach(el=>el.hidden=!showIntro);
+ }
+ const introObserver=new MutationObserver(syncIntro);
+ [editor,$('recordsPanel'),$('previewPanel'),...extras].forEach(el=>introObserver.observe(el,{attributes:true,attributeFilter:['hidden']}));
+ const analytics=$('classAnalytics');
+ if(analytics)introObserver.observe(analytics,{attributes:true,attributeFilter:['hidden']});
+ // Analytics is inserted by the next script, so also watch for that panel.
+ new MutationObserver(()=>{const a=$('classAnalytics');if(a){introObserver.observe(a,{attributes:true,attributeFilter:['hidden']});syncIntro();}}).observe(dashboard,{childList:true});
+ syncIntro();
 })();
